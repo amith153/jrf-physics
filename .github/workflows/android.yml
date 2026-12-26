@@ -1,18 +1,28 @@
-name: Android app
+# Every push to main: pack the site into the Android app, try the app on a virtual phone when its own code changed,
+# then put the site and the app online together. Students download both from the website.
+name: Site and Android app
 on:
   workflow_dispatch:
   push:
-    tags: ['v*']
-    branches: [main, app]
-    paths: ['android/**', '.github/workflows/android.yml']
+    branches: [main]
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
+concurrency: { group: site, cancel-in-progress: false }
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs: { shell: '${{ steps.diff.outputs.shell }}' }
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: diff
+        name: Did the app's own code change?
+        env: { BEFORE: '${{ github.event.before }}' }
+        run: |
+          if [ -z "$BEFORE" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null || ! git diff --quiet "$BEFORE" HEAD -- android .github index.html sw.js; then echo shell=yes >> $GITHUB_OUTPUT; else echo shell=no >> $GITHUB_OUTPUT; fi
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
@@ -36,12 +46,22 @@ jobs:
       - name: Check the signature
         run: |
           B=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
-          $B/apksigner verify --print-certs jrf-physics.apk
-          $B/aapt dump badging jrf-physics.apk | head -4; ls -l jrf-physics.apk; sha256sum jrf-physics.apk
+          $B/apksigner verify --print-certs jrf-physics.apk | tee certs.txt
+          grep -qi e49ac5433efe078cee9e43eab4fb816a0ffd5251 certs.txt   # always the same key, or phones refuse the update
+          $B/aapt dump badging jrf-physics.apk | head -2
+      - name: Collect what goes online
+        run: |
+          mkdir online
+          cp -r index.html manifest.webmanifest sw.js icons data *.pdf README.md jrf-physics.apk online/
+          printf '{"date":"%s","build":%s,"size":%s,"sha256":"%s"}' "$(date +%F)" "$GITHUB_RUN_NUMBER" "$(stat -c %s jrf-physics.apk)" "$(sha256sum jrf-physics.apk | cut -d' ' -f1)" > online/app.json
+          cat online/app.json; du -sh online
       - uses: actions/upload-artifact@v4
         with: { name: apk, path: jrf-physics.apk }
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: online }
   try:
     needs: build
+    if: needs.build.outputs.shell == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -63,12 +83,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: screens, path: out }
-  release:
-    if: startsWith(github.ref, 'refs/tags/v')
+  deploy:
     needs: [build, try]
+    if: always() && needs.build.result == 'success' && needs.try.result != 'failure' && needs.try.result != 'cancelled'
     runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
     steps:
-      - uses: actions/download-artifact@v4
-        with: { name: apk }
-      - env: { GH_TOKEN: '${{ github.token }}' }
-        run: gh release create "$GITHUB_REF_NAME" jrf-physics.apk -R "$GITHUB_REPOSITORY" --title "Android app ${GITHUB_REF_NAME#v}" --notes "Download jrf-physics.apk, open it on an Android phone (Android 7 or newer) and allow the install. All questions, solutions and notes are inside, so it works without internet. Unofficial study aid. SHA-256 of the file is $(sha256sum jrf-physics.apk | cut -d' ' -f1)."
+      - id: d
+        uses: actions/deploy-pages@v4
