@@ -1,0 +1,240 @@
+{
+ "alerts": [
+  {
+   "id": "h-barc27",
+   "exam": "BARC",
+   "title": "BARC OCES 2027 is open to Physics postgraduates. Apply by 12 January 2027. The online test is on 13 and 14 March. BARC calls all dates tentative.",
+   "url": "https://www.barcocesexam.in/",
+   "on": "2026-12-27"
+  },
+  {
+   "id": "h-tifr27k",
+   "exam": "TIFR",
+   "title": "TIFR GS 2027: provisional answer keys are on the TIFR site.",
+   "url": "https://www.tifr.res.in/academics/gs_provisional_keys.php",
+   "on": "2026-12-27"
+  },
+  {
+   "id": "h-gate-ph27",
+   "exam": "GATE",
+   "title": "GATE 2027 Physics (PH) is on Sunday 21 February 2027, 2:30 to 5:30 pm. The official schedule is marked tentative.",
+   "url": "https://gate2027.iitm.ac.in/examination_schedule",
+   "on": "2026-12-26"
+  },
+  {
+   "id": "h-jest27",
+   "exam": "JEST",
+   "title": "JEST 2027 is on Sunday 28 February 2027, 2 to 5 pm. The application portal has not opened yet.",
+   "url": "https://www.jest.org.in/",
+   "on": "2026-12-26"
+  },
+  {
+   "id": "h-net-dec26",
+   "exam": "NET",
+   "title": "CSIR NET December 2026: exams on 19, 22 and 27 December. The admit card is out and shows your day.",
+   "url": "https://csirnet.nta.nic.in/",
+   "on": "2026-12-26"
+  }
+ ],
+ "dates": [
+  {
+   "exam": "GATE",
+   "what": "Opening Date of GATE Online Application Processing System (GOAPS)",
+   "date": "2026-09-02",
+   "end": null,
+   "url": "https://gate2027.iitm.ac.in/important_dates"
+  },
+  {
+   "exam": "JAM",
+   "what": "JAM: Registration starts",
+   "date": "2026-09-11",
+   "end": null,
+   "url": "https://jam.iitkgp.ac.in/"
+  },
+  {
+   "exam": "GATE",
+   "what": "Closing Date of REGULAR online registration (without late fee)",
+   "date": "2026-10-05",
+   "end": null,
+   "url": "https://gate2027.iitm.ac.in/important_dates"
+  },
+  {
+   "exam": "GATE",
+   "what": "Closing Date of EXTENDED online registration (with late fee)",
+   "date": "2026-10-12",
+   "end": null,
+   "url": "https://gate2027.iitm.ac.in/important_dates"
+  },
+  {
+   "exam": "GATE",
+   "what": "Opening Date of GATE 2027 Application rectification (Scrutiny Defects - without fee)",
+   "date": "2026-10-14",
+   "end": null,
+   "url": "https://gate2027.iitm.ac.in/important_dates"
+  },
+  {
+   "exam": "GATE",
+   "what": "Special Window for Registration (with late fee)",
+   "date": "2026-10-15",
+   "end": "2026-10-16",
+   "url": "https://gate2027.iitm.ac.in/important_dates"
+  },
+  {
+   "exam": "JAM",
+   "what": "JAM: Last date to apply (extended)",
+   "date": "2026-10-24",
+   "end": null,
+   "url": "https://jam.iitkgp.ac.in/"
+  },
+  {
+   "exam": "GATE",
+   "what": "Date of GATE 2027 Application Data correction window (Candidate Request with fee)",
+   "date": "2026-11-10",
+   "end": "2026-11-14",
+   "url": "https://gate2027.iitm.ac.in/important_dates"
+  },
+  {
+   "exam": "GATE",
+   "what": "Closing Date of GATE 2027 Application rectification (Scrutiny Defects - without fee)",
+   "date": "2026-11-30",
+   "end": null,
+   "url": "https://gate2027.iitm.ac.in/important_dates"
+  },
+  {
+   "exam": "BARC",
+   "what": "BARC Commencement of Online Application (OCES-2027)",
+   "date": "2026-12-21",
+   "end": null,
+   "url": "https://www.barcocesexam.in/science/index.html"
+  },
+  {
+   "exam": "NET",
+   "what": "CSIR NET December 2026, last exam day",
+   "date": "2026-12-27",
+   "end": null,
+   "url": "https://csirnet.nta.nic.in/",
+   "hand": true
+  },
+  {
+   "exam": "GATE",
+   "what": "City allotment notification",
+   "date": "2027-01-04",
+   "end": null,
+   "url": "https://gate2027.iitm.ac.in/important_dates"
+  },
+  {
+   "exam": "BARC",
+   "what": "BARC Last Date for Registration for Online Application",
+   "date": "2027-01-12",
+   "end": null,
+   "url": "https://www.barcocesexam.in/science/index.html"
+  },
+  {
+   "exam": "BARC",
+   "what": "BARC Correction Window for Online Application",
+   "date": "2027-01-22",
+   "end": "2027-01-27",
+   "url": "https://www.barcocesexam.in/science/index.html"
+  },
+  {
+   "exam": "JAM",
+   "what": "JAM: Examination date",
+   "date": "2027-02-14",
+   "end": null,
+   "url": "https://jam.iitkgp.ac.in/"
+  },
+  {
+   "exam": "GATE",
+   "what": "GATE Physics exam, 2:30 to 5:30 pm (tentative)",
+   "date": "2027-02-21",
+   "end": null,
+   "url": "https://gate2027.iitm.ac.in/examination_schedule",
+   "hand": true
+  },
+  {
+   "exam": "JEST",
+   "what": "JEST exam, 2 to 5 pm",
+   "date": "2027-02-28",
+   "end": null,
+   "url": "https://www.jest.org.in/",
+   "hand": true
+  },
+  {
+   "exam": "BARC",
+   "what": "BARC Online Examination (CBT)",
+   "date": "2027-03-13",
+   "end": "2027-03-14",
+   "url": "https://www.barcocesexam.in/science/index.html"
+  },
+  {
+   "exam": "JAM",
+   "what": "JAM: Results",
+   "date": "2027-03-18",
+   "end": null,
+   "url": "https://jam.iitkgp.ac.in/"
+  },
+  {
+   "exam": "GATE",
+   "what": "Announcement of results",
+   "date": "2027-03-19",
+   "end": null,
+   "url": "https://gate2027.iitm.ac.in/important_dates"
+  },
+  {
+   "exam": "BARC",
+   "what": "BARC Commencement of OCES-2027",
+   "date": "2027-07-30",
+   "end": null,
+   "url": "https://www.barcocesexam.in/science/index.html"
+  },
+  {
+   "exam": "GATE",
+   "what": "Admit Card download",
+   "date": null,
+   "end": null,
+   "url": "https://gate2027.iitm.ac.in/important_dates"
+  },
+  {
+   "exam": "JEST",
+   "what": "Application Portal Opens",
+   "date": null,
+   "end": null,
+   "url": "https://www.jest.org.in/"
+  },
+  {
+   "exam": "NET",
+   "what": "CSIR NET June 2027, applications and exam",
+   "date": null,
+   "end": null,
+   "url": "https://csirnet.nta.nic.in/",
+   "hand": true
+  },
+  {
+   "exam": "TIFR",
+   "what": "TIFR GS 2027 results",
+   "date": null,
+   "end": null,
+   "url": "https://www.tifr.res.in/academics/gs_admissions.php",
+   "hand": true
+  }
+ ],
+ "ok": {
+  "GATE": "2026-12-27T01:25+05:30",
+  "JEST": "2026-12-27T01:25+05:30",
+  "NET": "2026-12-27T01:25+05:30",
+  "TIFR": "2026-12-27T01:25+05:30",
+  "BARC": "2026-12-27T01:25+05:30",
+  "JAM": "2026-12-27T01:25+05:30",
+  "CUET": "2026-12-27T01:25+05:30"
+ },
+ "sites": {
+  "NET": "https://csirnet.nta.nic.in/",
+  "GATE": "https://gate2027.iitm.ac.in/",
+  "JEST": "https://www.jest.org.in/",
+  "TIFR": "https://www.tifr.res.in/academics/gs_admissions.php",
+  "BARC": "https://www.barcocesexam.in/",
+  "JAM": "https://jam.iitkgp.ac.in/",
+  "CUET": "https://exams.nta.nic.in/cuet-pg/"
+ },
+ "checked": "2026-12-27T01:25+05:30"
+}
