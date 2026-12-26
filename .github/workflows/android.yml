@@ -52,7 +52,7 @@ jobs:
       - name: Collect what goes online
         run: |
           mkdir online
-          cp -r index.html manifest.webmanifest sw.js icons data *.pdf README.md jrf-physics.apk online/
+          cp -r index.html manifest.webmanifest sw.js icons data answers books.json *.pdf README.md jrf-physics.apk online/
           printf '{"date":"%s","build":%s,"size":%s,"sha256":"%s"}' "$(date +%F)" "$GITHUB_RUN_NUMBER" "$(stat -c %s jrf-physics.apk)" "$(sha256sum jrf-physics.apk | cut -d' ' -f1)" > online/app.json
           cat online/app.json; du -sh online
       - uses: actions/upload-artifact@v4
