@@ -7,7 +7,17 @@ Free practice for CSIR NET, GATE Physics and JEST: **https://amith153.github.io/
 - Study plans by month, week and day, plus mock tests, flashcards and progress charts
 - To print: [study notes](study_notes.pdf) and [all questions by topic](topicwise_questions.pdf)
 
-Progress is saved only in your browser. There is no account.
+## Three ways to use it
+
+| | How | Good for |
+|---|---|---|
+| Website | Open the link above | A quick look, any device |
+| Web app | Android or computer: open the link in Chrome or Edge and choose **Install** or **Add to Home screen**. iPhone: open it in Safari, tap Share, then **Add to Home Screen** | Most people. Works offline and updates itself |
+| Android app | Download [jrf-physics.apk](https://github.com/amith153/jrf-physics/releases/latest/download/jrf-physics.apk), open it and allow the install (Android 7 or newer) | A normal Android app with everything inside |
+
+The Android app is not on the Play Store, so Play Protect may warn about it. Download it only from this project. Its source code is in [android](android), and GitHub builds it with [this workflow](.github/workflows/android.yml).
+
+Progress is saved only on your device, separately for each browser or app. To move it, use Copy progress and Paste progress in Settings. There is no account.
 
 ## Please note
 
