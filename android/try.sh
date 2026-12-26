@@ -19,6 +19,13 @@ front && say "PASS back button stays in the app"
 adb logcat -d > out/all1.log
 adb shell cmd connectivity airplane-mode disable; sleep 20
 adb shell am force-stop $P; sleep 2; open; want 5-online "3,279 questions"
+# alerts: opened as a tapped notification opens them, switched on, a real notification and a scheduled check
+adb shell pm grant $P android.permission.POST_NOTIFICATIONS
+adb shell am force-stop $P; sleep 2; adb shell am start -W -n $P/.MainActivity --es page alerts >/dev/null; want 6-alerts "Important dates"
+tap 6-alerts "Turn on"; want 7-alerts-on "Notifications are on"; sleep 4
+if adb shell dumpsys notification --noredact | grep -q "Exam alerts are on"; then say "PASS notification shown"; else say "FAIL no notification"; BAD=1; fi
+if adb shell dumpsys jobscheduler | grep -q "$P/.AlertJob"; then say "PASS background check scheduled"; else say "FAIL no background check"; BAD=1; fi
+adb shell cmd statusbar expand-notifications; sleep 3; adb exec-out screencap -p > out/8-notification.png; adb shell cmd statusbar collapse
 adb logcat -d > out/all2.log
 if grep -hE "FATAL EXCEPTION|ANR in $P" out/all1.log out/all2.log > out/crash.txt; then say "FAIL crash or freeze"; BAD=1; else say "PASS no crash"; fi
 rm -f out/all1.log out/all2.log; echo ------; cat out/result.txt; exit $BAD

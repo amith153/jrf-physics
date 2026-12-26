@@ -3,6 +3,7 @@ package io.github.amith153.jrfphysics;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Insets;
 import android.net.ConnectivityManager;
 import android.net.Network;
@@ -11,6 +12,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.WindowInsets;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
@@ -31,6 +33,9 @@ public class MainActivity extends Activity {
     private WebView web;
     private volatile boolean packed = false;   // the network failed on us: use the packed copy
     private ValueCallback<Uri[]> picking;
+    private String wanted = "";              // exams chosen while Android asks for permission
+    private View movie;                      // a video in full screen
+    private WebChromeClient.CustomViewCallback movieEnd;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -52,9 +57,20 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
-        s.setUserAgentString(s.getUserAgentString() + " JRFAndroid/2");
+        s.setUserAgentString(s.getUserAgentString() + " JRFAndroid/3");
         web.setWebViewClient(new Client());
         web.setWebChromeClient(new WebChromeClient() {
+            @Override public void onShowCustomView(View v, CustomViewCallback cb) {
+                if (movie != null) { cb.onCustomViewHidden(); return; }
+                movie = v;
+                movieEnd = cb;
+                v.setBackgroundColor(0xFF000000);
+                ((ViewGroup) getWindow().getDecorView()).addView(v, new FrameLayout.LayoutParams(-1, -1));
+                getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
+            }
+
+            @Override public void onHideCustomView() { endMovie(); }
+
             @Override public boolean onShowFileChooser(WebView w, ValueCallback<Uri[]> cb, FileChooserParams p) {
                 if (picking != null) picking.onReceiveValue(null);
                 picking = cb;
@@ -67,8 +83,48 @@ public class MainActivity extends Activity {
                 }
             }
         });
-        if (b == null || web.restoreState(b) == null) web.loadUrl(HOME);
+        if (b == null || web.restoreState(b) == null) web.loadUrl(HOME + page(getIntent()));
     }
+
+    private static String page(Intent i) { return i != null && "alerts".equals(i.getStringExtra("page")) ? "#alerts" : ""; }
+
+    @Override protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        if (!page(i).isEmpty()) web.evaluateJavascript("window.show&&show('alerts')", null);
+    }
+
+    private void endMovie() {
+        if (movie == null) return;
+        ((ViewGroup) getWindow().getDecorView()).removeView(movie);
+        getWindow().getDecorView().setSystemUiVisibility(0);
+        movie = null;
+        movieEnd.onCustomViewHidden();
+    }
+
+    /** The page asks with jrf://alerts/on?e=NET,GATE or jrf://alerts/off. */
+    private void alerts(Uri u) {
+        if ("/off".equals(u.getPath())) { AlertJob.off(this); tell(); return; }
+        String e = u.getQueryParameter("e");
+        wanted = e == null ? "" : e.replaceAll("[^A-Z,]", "");
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED)
+            requestPermissions(new String[] {"android.permission.POST_NOTIFICATIONS"}, 2);
+        else start();
+    }
+
+    private void start() {
+        boolean fresh = !AlertJob.prefs(this).getBoolean("on", false);
+        AlertJob.on(this, wanted);
+        if (fresh) AlertJob.show(this, 1, "Exam alerts are on", "You will hear when one of your exams announces something, and before its important dates.");
+        tell();
+    }
+
+    @Override public void onRequestPermissionsResult(int q, String[] p, int[] r) {
+        if (q != 2) return;
+        if (r.length > 0 && r[0] == PackageManager.PERMISSION_GRANTED) start();
+        else web.evaluateJavascript("alNote='Notifications are blocked. Allow them for JRF Physics in the phone settings, then try again.';window.jrfAlerts&&jrfAlerts(false)", null);
+    }
+
+    private void tell() { web.evaluateJavascript("window.jrfAlerts&&jrfAlerts(" + AlertJob.prefs(this).getBoolean("on", false) + ")", null); }
 
     private boolean online() {
         ConnectivityManager m = getSystemService(ConnectivityManager.class);
@@ -94,6 +150,10 @@ public class MainActivity extends Activity {
     private class Client extends WebViewClient {
         @Override public boolean shouldOverrideUrlLoading(WebView w, WebResourceRequest r) {
             Uri u = r.getUrl();
+            if ("jrf".equals(u.getScheme())) {
+                if (ours(Uri.parse(w.getUrl() == null ? "" : w.getUrl())) && "alerts".equals(u.getHost())) alerts(u);
+                return true;
+            }
             if (ours(u) && !u.getPath().endsWith(".pdf") && !u.getPath().endsWith(".apk")) return false;
             try {
                 startActivity(new Intent(Intent.ACTION_VIEW, u).addCategory(Intent.CATEGORY_BROWSABLE));
@@ -117,6 +177,8 @@ public class MainActivity extends Activity {
             }
         }
 
+        @Override public void onPageFinished(WebView w, String url) { tell(); }
+
         @Override public void onReceivedError(WebView w, WebResourceRequest r, WebResourceError e) {
             if (r.isForMainFrame() && ours(r.getUrl()) && !packed) {
                 packed = true;
@@ -134,6 +196,7 @@ public class MainActivity extends Activity {
     }
 
     @Override public void onBackPressed() {
+        if (movie != null) { endMovie(); return; }
         web.evaluateJavascript("!!(window.jrfBack&&jrfBack())", v -> { if (!"true".equals(v)) moveTaskToBack(true); });
     }
 

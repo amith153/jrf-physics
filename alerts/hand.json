@@ -1,0 +1,88 @@
+{
+ "gate": "https://gate2027.iitm.ac.in/",
+ "note": "Checked by a person on the official pages on 2026-12-26. Update each cycle; the GATE site moves to a new institute every year.",
+ "alerts": [
+  {
+   "id": "h-barc27",
+   "exam": "BARC",
+   "title": "BARC OCES 2027 is open to Physics postgraduates. Apply by 12 January 2027. The online test is on 13 and 14 March. BARC calls all dates tentative.",
+   "url": "https://www.barcocesexam.in/",
+   "on": "2026-12-27"
+  },
+  {
+   "id": "h-gate-ph27",
+   "exam": "GATE",
+   "title": "GATE 2027 Physics (PH) is on Sunday 21 February 2027, 2:30 to 5:30 pm. The official schedule is marked tentative.",
+   "url": "https://gate2027.iitm.ac.in/examination_schedule",
+   "on": "2026-12-26"
+  },
+  {
+   "id": "h-jest27",
+   "exam": "JEST",
+   "title": "JEST 2027 is on Sunday 28 February 2027, 2 to 5 pm. The application portal has not opened yet.",
+   "url": "https://www.jest.org.in/",
+   "on": "2026-12-26"
+  },
+  {
+   "id": "h-net-dec26",
+   "exam": "NET",
+   "title": "CSIR NET December 2026: exams on 19, 22 and 27 December. The admit card is out and shows your day.",
+   "url": "https://csirnet.nta.nic.in/",
+   "on": "2026-12-26"
+  },
+  {
+   "id": "h-tifr27k",
+   "exam": "TIFR",
+   "title": "TIFR GS 2027: provisional answer keys are on the TIFR site.",
+   "url": "https://www.tifr.res.in/academics/gs_provisional_keys.php",
+   "on": "2026-12-27"
+  }
+ ],
+ "drop": [],
+ "dates": [
+  {
+   "exam": "NET",
+   "what": "CSIR NET December 2026, last exam day",
+   "date": "2026-12-27",
+   "end": null,
+   "url": "https://csirnet.nta.nic.in/"
+  },
+  {
+   "exam": "GATE",
+   "what": "GATE Physics exam, 2:30 to 5:30 pm (tentative)",
+   "date": "2027-02-21",
+   "end": null,
+   "url": "https://gate2027.iitm.ac.in/examination_schedule"
+  },
+  {
+   "exam": "JEST",
+   "what": "JEST exam, 2 to 5 pm",
+   "date": "2027-02-28",
+   "end": null,
+   "url": "https://www.jest.org.in/"
+  },
+  {
+   "exam": "NET",
+   "what": "CSIR NET June 2027, applications and exam",
+   "date": null,
+   "end": null,
+   "url": "https://csirnet.nta.nic.in/"
+  },
+  {
+   "exam": "TIFR",
+   "what": "TIFR GS 2027 results",
+   "date": null,
+   "end": null,
+   "url": "https://www.tifr.res.in/academics/gs_admissions.php"
+  }
+ ],
+ "sites": {
+  "NET": "https://csirnet.nta.nic.in/",
+  "GATE": "https://gate2027.iitm.ac.in/",
+  "JEST": "https://www.jest.org.in/",
+  "TIFR": "https://www.tifr.res.in/academics/gs_admissions.php",
+  "BARC": "https://www.barcocesexam.in/",
+  "JAM": "https://jam.iitkgp.ac.in/",
+  "CUET": "https://exams.nta.nic.in/cuet-pg/"
+ }
+}

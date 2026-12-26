@@ -1,0 +1,20 @@
+# Looks at the official exam pages five times a day and keeps the result on the branch "alerts", which the app reads.
+name: Exam alerts
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 2,5,8,11,15 * * *'     # 7:53, 10:53, 13:53, 16:53, 20:53 in India
+permissions: { contents: write }
+concurrency: { group: alerts }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git fetch origin alerts && git worktree add out alerts || { git worktree add --detach out; cd out; git checkout --orphan alerts; git rm -rfq .; cd ..; }
+          python3 alerts/check.py out
+          cd out; git add alerts.json state.json
+          git -c user.name=exam-alerts -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Checked $(TZ=Asia/Kolkata date '+%d %b %H:%M')"
+          git push origin HEAD:alerts
