@@ -6,7 +6,7 @@ Free practice for CSIR NET, GATE Physics and JEST: **https://amith153.github.io/
 - 54 study notes with worked examples, shortcuts, traps and formula sheets
 - Study plans by month, week and day, plus mock tests, flashcards and progress charts
 - Exam alerts: notices and dates from the official GATE, JEST, CSIR NET, TIFR, BARC, JAM and CUET PG pages, with phone notifications in the Android app
-- Hand-picked videos (3Blue1Brown and others) inside the notes
+- In-depth video lessons inside the notes (MIT, Yale, Stanford, Khan Academy, Physics with Elliot, Physics Explained and others)
 - To print: [answer bank](answer_bank.pdf) (every question with its solution), [question bank](topicwise_questions.pdf) and [study notes](study_notes.pdf)
 
 ## Three ways to use it
