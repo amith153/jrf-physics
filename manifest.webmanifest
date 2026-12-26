@@ -1,0 +1,33 @@
+{
+ "id": "/jrf-physics/",
+ "name": "JRF physics practice",
+ "short_name": "JRF Physics",
+ "description": "Past questions with solutions, notes, mock tests and a study plan for CSIR NET, GATE Physics and JEST.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0b0b0d",
+ "theme_color": "#0b0b0d",
+ "lang": "en",
+ "categories": [
+  "education"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
