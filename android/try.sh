@@ -20,8 +20,9 @@ adb logcat -d > out/all1.log
 adb shell cmd connectivity airplane-mode disable; sleep 20
 adb shell am force-stop $P; sleep 2; open; want 5-online "3,279 questions"
 # alerts: opened as a tapped notification opens them, switched on, a real notification and a scheduled check
-adb shell pm grant $P android.permission.POST_NOTIFICATIONS
-adb shell am force-stop $P; sleep 2; adb shell am start -W -n $P/.MainActivity --es page alerts >/dev/null; want 6-alerts "Important dates"
+# (packed: the live site may still be the version before this one)
+adb shell pm clear $P; adb shell pm grant $P android.permission.POST_NOTIFICATIONS; sleep 2
+adb shell am start -W -n $P/.MainActivity --es page alerts --ez packed true >/dev/null; want 6-alerts "BARC"
 tap 6-alerts "Turn on"; want 7-alerts-on "Notifications are on"; sleep 4
 if adb shell dumpsys notification --noredact | grep -q "Exam alerts are on"; then say "PASS notification shown"; else say "FAIL no notification"; BAD=1; fi
 if adb shell dumpsys jobscheduler | grep -q "$P/.AlertJob"; then say "PASS background check scheduled"; else say "FAIL no background check"; BAD=1; fi

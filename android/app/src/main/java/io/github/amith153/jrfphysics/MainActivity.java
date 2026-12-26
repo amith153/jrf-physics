@@ -59,6 +59,7 @@ public class MainActivity extends Activity {
         s.setAllowContentAccess(false);
         s.setUserAgentString(s.getUserAgentString() + " JRFAndroid/3");
         web.setWebViewClient(new Client());
+        packed = getIntent().getBooleanExtra("packed", false);   // the test in the emulator uses the packed copy, not the live site
         web.setWebChromeClient(new WebChromeClient() {
             @Override public void onShowCustomView(View v, CustomViewCallback cb) {
                 if (movie != null) { cb.onCustomViewHidden(); return; }
