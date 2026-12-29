@@ -1,6 +1,48 @@
 {
  "alerts": [
   {
+   "id": "4a6878f2ed0a",
+   "exam": "GATE",
+   "title": "Category Correction for Eligible Candidates from Himachal Pradesh.",
+   "url": "https://gate2027.iitm.ac.in/cat_cor_hp",
+   "on": "2026-12-30"
+  },
+  {
+   "id": "fd81b29029ff",
+   "exam": "JEST",
+   "title": "Application portal: ( Click here ) Closes on 11:55 PM (IST), January 31, 2027",
+   "url": "https://www.jest.org.in/",
+   "on": "2026-12-30"
+  },
+  {
+   "id": "43c99b7587ec",
+   "exam": "JEST",
+   "title": "JEST 2027 Examination Schedule: 2 PM - 5 PM (IST)",
+   "url": "https://www.jest.org.in/",
+   "on": "2026-12-30"
+  },
+  {
+   "id": "0662aa81c8e9",
+   "exam": "JEST",
+   "title": "Application Portal (Open): 29 December 2026",
+   "url": "https://www.jest.org.in/",
+   "on": "2026-12-30"
+  },
+  {
+   "id": "2e37377e3838",
+   "exam": "JEST",
+   "title": "Application Portal Closes (11:55 PM IST): 31 January 2027",
+   "url": "https://www.jest.org.in/",
+   "on": "2026-12-30"
+  },
+  {
+   "id": "f734f324e9cd",
+   "exam": "JEST",
+   "title": "3 more changes on the official JEST page",
+   "url": "https://www.jest.org.in/",
+   "on": "2026-12-30"
+  },
+  {
    "id": "h-barc27",
    "exam": "BARC",
    "title": "BARC OCES 2027 is open to Physics postgraduates. Apply by 12 January 2027. The online test is on 13 and 14 March. BARC calls all dates tentative.",
@@ -116,6 +158,13 @@
    "hand": true
   },
   {
+   "exam": "JEST",
+   "what": "Application Portal (Open)",
+   "date": "2026-12-29",
+   "end": null,
+   "url": "https://www.jest.org.in/"
+  },
+  {
    "exam": "GATE",
    "what": "City allotment notification",
    "date": "2027-01-04",
@@ -137,11 +186,25 @@
    "url": "https://www.barcocesexam.in/science/index.html"
   },
   {
+   "exam": "JEST",
+   "what": "Application Portal Closes (11:55 PM IST)",
+   "date": "2027-01-31",
+   "end": null,
+   "url": "https://www.jest.org.in/"
+  },
+  {
    "exam": "JAM",
    "what": "JAM: Examination date",
    "date": "2027-02-14",
    "end": null,
    "url": "https://jam.iitkgp.ac.in/"
+  },
+  {
+   "exam": "JEST",
+   "what": "Release of Admit Card (Tentative)",
+   "date": "2027-02-19",
+   "end": null,
+   "url": "https://www.jest.org.in/"
   },
   {
    "exam": "GATE",
@@ -181,6 +244,13 @@
    "url": "https://gate2027.iitm.ac.in/important_dates"
   },
   {
+   "exam": "JEST",
+   "what": "Result Declaration (Tentative)",
+   "date": "2027-03-23",
+   "end": null,
+   "url": "https://www.jest.org.in/"
+  },
+  {
    "exam": "BARC",
    "what": "BARC Commencement of OCES-2027",
    "date": "2027-07-30",
@@ -193,13 +263,6 @@
    "date": null,
    "end": null,
    "url": "https://gate2027.iitm.ac.in/important_dates"
-  },
-  {
-   "exam": "JEST",
-   "what": "Application Portal Opens",
-   "date": null,
-   "end": null,
-   "url": "https://www.jest.org.in/"
   },
   {
    "exam": "NET",
@@ -219,13 +282,13 @@
   }
  ],
  "ok": {
-  "GATE": "2026-12-29T15:14+05:30",
-  "JEST": "2026-12-29T15:14+05:30",
-  "NET": "2026-12-29T15:14+05:30",
-  "TIFR": "2026-12-29T15:14+05:30",
-  "BARC": "2026-12-29T15:14+05:30",
-  "JAM": "2026-12-29T15:14+05:30",
-  "CUET": "2026-12-29T15:14+05:30"
+  "GATE": "2026-12-30T00:25+05:30",
+  "JEST": "2026-12-30T00:25+05:30",
+  "NET": "2026-12-30T00:25+05:30",
+  "TIFR": "2026-12-30T00:25+05:30",
+  "BARC": "2026-12-30T00:25+05:30",
+  "JAM": "2026-12-30T00:25+05:30",
+  "CUET": "2026-12-30T00:25+05:30"
  },
  "sites": {
   "NET": "https://csirnet.nta.nic.in/",
@@ -236,5 +299,5 @@
   "JAM": "https://jam.iitkgp.ac.in/",
   "CUET": "https://exams.nta.nic.in/cuet-pg/"
  },
- "checked": "2026-12-29T15:14+05:30"
+ "checked": "2026-12-30T00:25+05:30"
 }
