@@ -1,6 +1,20 @@
 {
  "alerts": [
   {
+   "id": "21623cb2b324",
+   "exam": "NET",
+   "title": "Display of Provisional Answer Keys and Question Papers with recorded Responses for Answer Key Challenge of Joint CSIR-UGC NET December 2026.",
+   "url": "https://cdnbbsr.s3waas.gov.in/s3efdf562ce2fb0ad460fd8e9d33e57f57/uploads/2026/12/20261231465639625.pdf",
+   "on": "2027-01-01"
+  },
+  {
+   "id": "769c0c9b8ad8",
+   "exam": "NET",
+   "title": "Joint CSIR UGC-NET December 2026 Answer Key Challenge",
+   "url": "https://examinationservices.nic.in/ExamSys27/root/CandidateLogin.aspx?enc=Ei4cajBkK1gZSfgr53ImFTqGsyg38PlGNCGSuvSzsiU0N2QIZeKq/cbFBgqeJZQh",
+   "on": "2027-01-01"
+  },
+  {
    "id": "4a6878f2ed0a",
    "exam": "GATE",
    "title": "Category Correction for Eligible Candidates from Himachal Pradesh.",
@@ -282,13 +296,13 @@
   }
  ],
  "ok": {
-  "GATE": "2026-12-31T15:05+05:30",
-  "JEST": "2026-12-31T15:05+05:30",
-  "NET": "2026-12-31T15:05+05:30",
-  "TIFR": "2026-12-31T15:05+05:30",
-  "BARC": "2026-12-31T15:05+05:30",
-  "JAM": "2026-12-31T15:05+05:30",
-  "CUET": "2026-12-31T15:05+05:30"
+  "GATE": "2027-01-01T00:22+05:30",
+  "JEST": "2027-01-01T00:22+05:30",
+  "NET": "2027-01-01T00:22+05:30",
+  "TIFR": "2027-01-01T00:22+05:30",
+  "BARC": "2027-01-01T00:22+05:30",
+  "JAM": "2027-01-01T00:22+05:30",
+  "CUET": "2027-01-01T00:22+05:30"
  },
  "sites": {
   "NET": "https://csirnet.nta.nic.in/",
@@ -299,5 +313,5 @@
   "JAM": "https://jam.iitkgp.ac.in/",
   "CUET": "https://exams.nta.nic.in/cuet-pg/"
  },
- "checked": "2026-12-31T15:05+05:30"
+ "checked": "2027-01-01T00:22+05:30"
 }
