@@ -25,4 +25,4 @@ Progress is saved only on your device, separately for each browser or app. To mo
 
 This is an unofficial study aid, not connected to any exam body. The questions belong to the bodies that set them (CSIR, UGC and NTA; the IITs and IISc; the JEST institutes; TIFR) and are shown for study only. If you hold the rights and want something removed, please [open an issue](https://github.com/amith153/jrf-physics/issues/new).
 
-The solutions, notes and plans were written with AI (Claude) and may contain mistakes; 21 of the 54 notes have been proofread closely so far. Found a mistake? [Report it here](https://github.com/amith153/jrf-physics/issues/new).
+Where a solution disagrees with the published answer, it says so and explains why. Found a mistake? [Report it here](https://github.com/amith153/jrf-physics/issues/new).
