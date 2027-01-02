@@ -1,6 +1,13 @@
 {
  "alerts": [
   {
+   "id": "app-v5-0",
+   "exam": "GATE",
+   "title": "JRF Physics app: a new version is ready, with GATE 2007 to 2010. Open the app to update it.",
+   "url": "https://amith153.github.io/jrf-physics/",
+   "on": "2027-01-02"
+  },
+  {
    "id": "21623cb2b324",
    "exam": "NET",
    "title": "Display of Provisional Answer Keys and Question Papers with recorded Responses for Answer Key Challenge of Joint CSIR-UGC NET December 2026.",
@@ -296,13 +303,13 @@
   }
  ],
  "ok": {
-  "GATE": "2027-01-02T00:24+05:30",
-  "JEST": "2027-01-02T00:24+05:30",
-  "NET": "2027-01-02T00:24+05:30",
-  "TIFR": "2027-01-02T00:24+05:30",
-  "BARC": "2027-01-02T00:24+05:30",
-  "JAM": "2027-01-02T00:24+05:30",
-  "CUET": "2027-01-02T00:24+05:30"
+  "GATE": "2027-01-02T10:18+05:30",
+  "JEST": "2027-01-02T10:18+05:30",
+  "NET": "2027-01-02T10:18+05:30",
+  "TIFR": "2027-01-02T10:18+05:30",
+  "BARC": "2027-01-02T10:18+05:30",
+  "JAM": "2027-01-02T10:18+05:30",
+  "CUET": "2027-01-02T10:18+05:30"
  },
  "sites": {
   "NET": "https://csirnet.nta.nic.in/",
@@ -313,5 +320,5 @@
   "JAM": "https://jam.iitkgp.ac.in/",
   "CUET": "https://exams.nta.nic.in/cuet-pg/"
  },
- "checked": "2027-01-02T00:24+05:30"
+ "checked": "2027-01-02T10:18+05:30"
 }
