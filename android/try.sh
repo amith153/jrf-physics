@@ -43,5 +43,7 @@ for i in $(seq 1 30); do V=$(adb shell dumpsys package $P | grep -oP 'versionCod
 if [ -n "$BUILD" ] && [ "$V" = "$BUILD" ]; then say "PASS updated itself to build $V"; else say "FAIL still build $V, wanted $BUILD"; BAD=1; fi
 open; want 13-after-update "questions"
 adb logcat -d > out/all2.log
-if grep -hE "FATAL EXCEPTION|ANR in $P" out/all1.log out/all2.log > out/crash.txt; then say "FAIL crash or freeze"; BAD=1; else say "PASS no crash"; fi
+# only our own app counts: the tool that reads the screen sometimes crashes by itself (thread UiAutomation)
+grep -hA3 "FATAL EXCEPTION" out/all1.log out/all2.log > out/all-crashes.txt
+if grep -hE "AndroidRuntime: Process: $P|ANR in $P|>>> $P" out/all1.log out/all2.log > out/crash.txt; then say "FAIL crash or freeze"; BAD=1; else say "PASS no crash"; fi
 rm -f out/all1.log out/all2.log; echo ------; cat out/result.txt; exit $BAD
