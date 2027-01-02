@@ -66,9 +66,16 @@ public class AlertJob extends JobService {
         JSONObject n = Updater.json(Updater.open("news.json"));
         int v = n.getInt("v");
         SharedPreferences s = prefs(this);
-        if (v <= have(this) || v <= s.getInt("told", 0)) return;
+        if (v <= have(this)) return;
+        // told at once, and again after 3, 7 and 14 days as long as the app is not updated
+        boolean same = v == s.getInt("told", 0);
+        int times = same ? s.getInt("times", 1) : 0;
+        long days = (System.currentTimeMillis() - s.getLong("since", 0)) / 86400000L;
+        if (same && (times > 3 || days < new int[] {0, 3, 7, 14}[times])) return;
         note(this, 7, "New version of JRF Physics", n.getString("title"), "new", true);
-        s.edit().putInt("told", v).apply();
+        SharedPreferences.Editor e = s.edit().putInt("told", v).putInt("times", times + 1);
+        if (!same) e.putLong("since", System.currentTimeMillis());
+        e.apply();
     }
 
     /** A note about the app itself; it pops up on the screen. */
@@ -153,6 +160,7 @@ public class AlertJob extends JobService {
             JSONObject x = a.getJSONObject(i);
             String id = x.getString("id");
             now.add(id);
+            if (id.startsWith("app-")) continue;   // meant for older apps, which cannot tell by themselves that they are old
             if (first || seen.contains(id) || !ex.contains(x.getString("exam")) || shown >= 4) continue;
             show(this, id.hashCode(), name(x.getString("exam")) + " announcement", x.getString("title"));
             shown++;

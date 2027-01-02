@@ -121,6 +121,12 @@ for exam, f in (('GATE', gate), ('JEST', jest), ('NET', net), ('TIFR', tifr), ('
     if len(got) > 5: got = got[:4] + [(f'{len(got) - 4} more changes on the official {exam} page', hand['sites'][exam])]
     for s, u in got: new.append({'id': hashlib.sha1((exam + norm(s)).encode()).hexdigest()[:12], 'exam': exam, 'title': s[:240], 'url': u, 'on': TODAY})
     print(exam, len(got), 'new')
+# a new version of our own app: older Android apps show it as a notification, at once and again after 3, 7 and 14 days (newer apps and the page skip ids that start with app-)
+app = hand.get('app')
+if app:
+    age = (NOW.date() - D.date.fromisoformat(app['on'])).days
+    hand['drop'] = hand.get('drop', []) + [a['id'] for a in data['alerts'] if a['id'].startswith('app-')]
+    if age < 21: new.append({'id': f"app-v{app['v']}-{sum(age >= d for d in (3, 7, 14))}", 'exam': 'GATE', 'title': app['title'], 'url': 'https://amith153.github.io/jrf-physics/', 'on': TODAY})
 ids = {a['id'] for a in new} | {a['id'] for a in hand['alerts']}
 A = new + hand['alerts'] + [a for a in data['alerts'] if a['id'] not in ids and a['id'] not in hand.get('drop', [])]
 data['alerts'] = sorted(A, key=lambda a: a['on'], reverse=True)[:60]

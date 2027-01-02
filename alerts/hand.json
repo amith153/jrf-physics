@@ -84,5 +84,10 @@
   "BARC": "https://www.barcocesexam.in/",
   "JAM": "https://jam.iitkgp.ac.in/",
   "CUET": "https://exams.nta.nic.in/cuet-pg/"
+ },
+ "app": {
+  "v": 5,
+  "on": "2027-01-02",
+  "title": "JRF Physics app: a new version is ready, with GATE 2007 to 2010. Open the app to update it."
  }
 }
