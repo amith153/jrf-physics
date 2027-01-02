@@ -36,9 +36,11 @@ public class MainActivity extends Activity {
     private String wanted = "";              // exams chosen while Android asks for permission
     private View movie;                      // a video in full screen
     private WebChromeClient.CustomViewCallback movieEnd;
+    private static volatile MainActivity now;   // for news from the updater
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        now = this;
         FrameLayout box = new FrameLayout(this);
         web = new WebView(this);
         web.setBackgroundColor(getColor(R.color.page));
@@ -57,7 +59,7 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
-        s.setUserAgentString(s.getUserAgentString() + " JRFAndroid/3");
+        s.setUserAgentString(s.getUserAgentString() + " JRFAndroid/4 JRFNews/" + AlertJob.have(this));
         web.setWebViewClient(new Client());
         packed = getIntent().getBooleanExtra("packed", false);   // the test in the emulator uses the packed copy, not the live site
         web.setWebChromeClient(new WebChromeClient() {
@@ -85,13 +87,36 @@ public class MainActivity extends Activity {
             }
         });
         if (b == null || web.restoreState(b) == null) web.loadUrl(HOME + page(getIntent()));
+        AlertJob.watch(this);
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED
+                && !AlertJob.prefs(this).getBoolean("asked", false)) {   // once: needed to tell about new versions
+            AlertJob.prefs(this).edit().putBoolean("asked", true).apply();
+            requestPermissions(new String[] {"android.permission.POST_NOTIFICATIONS"}, 3);
+        }
     }
 
-    private static String page(Intent i) { return i != null && "alerts".equals(i.getStringExtra("page")) ? "#alerts" : ""; }
+    /** News from the updater for the page: get (with percent), install, newest, stop or fail. */
+    static void update(String step, int percent) {
+        MainActivity a = now;
+        if (a != null) a.runOnUiThread(() -> a.web.evaluateJavascript("window.jrfUpd&&jrfUpd('" + step + "'," + percent + ")", null));
+    }
+
+    static boolean confirm(Intent ask) {
+        MainActivity a = now;
+        if (a == null) return false;
+        try { a.startActivity(ask); return true; } catch (RuntimeException e) { return false; }
+    }
+
+    private static String page(Intent i) {
+        String p = i == null ? null : i.getStringExtra("page");
+        return "alerts".equals(p) || "new".equals(p) || "update".equals(p) ? "#" + p : "";
+    }
 
     @Override protected void onNewIntent(Intent i) {
         super.onNewIntent(i);
-        if (!page(i).isEmpty()) web.evaluateJavascript("window.show&&show('alerts')", null);
+        String p = page(i);
+        if (p.equals("#alerts")) web.evaluateJavascript("window.show&&show('alerts')", null);
+        else if (!p.isEmpty()) web.evaluateJavascript("window.jrfNew&&jrfNew(" + p.equals("#update") + ")", null);
     }
 
     private void endMovie() {
@@ -152,7 +177,10 @@ public class MainActivity extends Activity {
         @Override public boolean shouldOverrideUrlLoading(WebView w, WebResourceRequest r) {
             Uri u = r.getUrl();
             if ("jrf".equals(u.getScheme())) {
-                if (ours(Uri.parse(w.getUrl() == null ? "" : w.getUrl())) && "alerts".equals(u.getHost())) alerts(u);
+                if (ours(Uri.parse(w.getUrl() == null ? "" : w.getUrl()))) {
+                    if ("alerts".equals(u.getHost())) alerts(u);
+                    if ("update".equals(u.getHost())) Updater.start(MainActivity.this);
+                }
                 return true;
             }
             if (ours(u) && !u.getPath().endsWith(".pdf") && !u.getPath().endsWith(".apk")) return false;
@@ -210,5 +238,5 @@ public class MainActivity extends Activity {
 
     @Override protected void onResume() { super.onResume(); web.onResume(); }
 
-    @Override protected void onDestroy() { web.destroy(); super.onDestroy(); }
+    @Override protected void onDestroy() { if (now == this) now = null; web.destroy(); super.onDestroy(); }
 }

@@ -27,7 +27,7 @@ import java.util.Set;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/** Looks for new exam notices every few hours, also when the app is closed, and reminds 7 days and 1 day before a date. */
+/** Tells about a new version of the app. Looks for new exam notices every few hours, also when the app is closed, and reminds 7 days and 1 day before a date. */
 public class AlertJob extends JobService {
     static final String URL_ = "https://raw.githubusercontent.com/amith153/jrf-physics/alerts/alerts.json";
     private static final String CH = "exam";
@@ -45,7 +45,51 @@ public class AlertJob extends JobService {
 
     static void off(Context c) {
         prefs(c).edit().putBoolean("on", false).apply();
-        c.getSystemService(JobScheduler.class).cancelAll();
+        JobScheduler s = c.getSystemService(JobScheduler.class);
+        s.cancel(1);
+        s.cancel(2);
+    }
+
+    /** Looks for a new version of the app, whether exam alerts are on or not. */
+    static void watch(Context c) {
+        JobScheduler s = c.getSystemService(JobScheduler.class);
+        if (s.getPendingJob(3) == null)
+            s.schedule(new JobInfo.Builder(3, new ComponentName(c, AlertJob.class)).setPeriodic(6 * 3600_000L).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).setPersisted(true).build());
+    }
+
+    /** The number of the last announced version that is packed in this app. */
+    static int have(Context c) {
+        try { return Updater.json(c.getAssets().open("site/news.json")).getInt("v"); } catch (Exception e) { return 0; }
+    }
+
+    private void news() throws Exception {
+        JSONObject n = Updater.json(Updater.open("news.json"));
+        int v = n.getInt("v");
+        SharedPreferences s = prefs(this);
+        if (v <= have(this) || v <= s.getInt("told", 0)) return;
+        note(this, 7, "New version of JRF Physics", n.getString("title"), "new", true);
+        s.edit().putInt("told", v).apply();
+    }
+
+    /** A note about the app itself; it pops up on the screen. */
+    static void note(Context c, int id, String title, String text, String page, boolean button) {
+        NotificationManager m = c.getSystemService(NotificationManager.class);
+        Notification.Builder b;
+        if (Build.VERSION.SDK_INT >= 26) {
+            m.createNotificationChannel(new NotificationChannel("new", "New versions of the app", NotificationManager.IMPORTANCE_HIGH));
+            b = new Notification.Builder(c, "new");
+        } else {
+            b = new Notification.Builder(c).setPriority(Notification.PRIORITY_HIGH).setDefaults(Notification.DEFAULT_ALL);
+        }
+        b.setSmallIcon(R.drawable.ic_note).setColor(0xFFC8A96A).setContentTitle(title).setContentText(text)
+                .setStyle(new Notification.BigTextStyle().bigText(text)).setContentIntent(go(c, 1, page)).setAutoCancel(true);
+        if (button) b.addAction(new Notification.Action.Builder(null, "Update now", go(c, 2, "update")).build());
+        m.notify(id, b.build());
+    }
+
+    private static PendingIntent go(Context c, int n, String page) {
+        Intent open = new Intent(c, MainActivity.class).putExtra("page", page).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        return PendingIntent.getActivity(c, n, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
     static void show(Context c, int id, String title, String text) {
@@ -76,7 +120,7 @@ public class AlertJob extends JobService {
     @Override public boolean onStartJob(JobParameters q) {
         work = new Thread(() -> {
             boolean again = false;
-            try { check(); } catch (Exception e) { again = true; }
+            try { if (q.getJobId() == 3) news(); else check(); } catch (Exception e) { again = true; }
             jobFinished(q, again && q.getJobId() == 2);
         });
         work.start();

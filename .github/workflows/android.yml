@@ -30,7 +30,7 @@ jobs:
       - name: Pack the site into the app
         run: |
           D=android/app/src/main/assets/site; mkdir -p $D
-          cp -r index.html manifest.webmanifest sw.js icons data $D/
+          cp -r index.html manifest.webmanifest sw.js news.json icons data $D/
       - name: Build
         env:
           KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
@@ -42,6 +42,10 @@ jobs:
           export VERSION_NAME=$(date +%Y.%m.%d).$VERSION_CODE
           cd android && gradle --no-daemon assembleRelease
           cp app/build/outputs/apk/release/app-release.apk ../jrf-physics.apk
+          # the same app posing as an old version: the phone test lets it update itself from the live site
+          sed -i 's/"v": *[0-9]*/"v":0/' app/src/main/assets/site/news.json
+          VERSION_CODE=1 VERSION_NAME=old gradle --no-daemon assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk ../old.apk
           rm -f "$KEYSTORE_FILE"
       - name: Check the signature
         run: |
@@ -52,11 +56,11 @@ jobs:
       - name: Collect what goes online
         run: |
           mkdir online
-          cp -r index.html manifest.webmanifest sw.js icons data answers books.json *.pdf README.md jrf-physics.apk online/
+          cp -r index.html manifest.webmanifest sw.js news.json icons data answers books.json *.pdf README.md jrf-physics.apk online/
           printf '{"date":"%s","build":%s,"size":%s,"sha256":"%s"}' "$(date +%F)" "$GITHUB_RUN_NUMBER" "$(stat -c %s jrf-physics.apk)" "$(sha256sum jrf-physics.apk | cut -d' ' -f1)" > online/app.json
           cat online/app.json; du -sh online
       - uses: actions/upload-artifact@v4
-        with: { name: apk, path: jrf-physics.apk }
+        with: { name: apk, path: '*.apk' }
       - uses: actions/upload-pages-artifact@v3
         with: { path: online }
   try:
@@ -85,7 +89,7 @@ jobs:
         with: { name: screens, path: out }
   deploy:
     needs: [build, try]
-    if: always() && needs.build.result == 'success' && needs.try.result != 'failure' && needs.try.result != 'cancelled'
+    if: github.ref == 'refs/heads/main' && always() && needs.build.result == 'success' && needs.try.result != 'failure' && needs.try.result != 'cancelled'
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
     steps:

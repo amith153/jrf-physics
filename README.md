@@ -2,7 +2,7 @@
 
 Free practice for CSIR NET, GATE Physics and JEST: **https://amith153.github.io/jrf-physics/**
 
-- 4,757 past questions (2011 to 2026) with solutions, sorted by topic and level
+- 5,052 past questions (2007 to 2026) with solutions, sorted by topic and level
 - 54 study notes with worked examples, shortcuts, traps and formula sheets
 - Study plans by month, week and day, plus mock tests, flashcards and progress charts
 - Exam alerts: notices and dates from the official GATE, JEST, CSIR NET, TIFR, BARC, JAM and CUET PG pages, with phone notifications in the Android app
